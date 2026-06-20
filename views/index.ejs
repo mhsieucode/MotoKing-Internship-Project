@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoKing</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #121212;
+      color: #fff;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+      background: #0d0d0d;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+      color: greenyellow;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #ddd;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff4d4f;
+    }
+
+    /* ================= BANNER ================= */
+
+    .banner {
+      background: url("/images/bannermoto.jpg");
+      background-size: cover;
+      background-position: center;
+      height: 500px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .banner h1,
+    .banner p,
+    .banner form {
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner h1 {
+      font-size: 52px;
+      margin-bottom: 15px;
+    }
+
+    .banner p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    .banner input {
+      padding: 12px 15px;
+      width: 280px;
+      border: none;
+      outline: none;
+      border-radius: 8px;
+    }
+
+    .banner button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ff4d4f;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .banner button:hover {
+      background: #e63946;
+    }
+
+    /* ================= HERO INFO ================= */
+
+    .hero-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+
+      padding: 50px;
+    }
+
+    .hero-info .box {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .hero-info .box:hover {
+      transform: translateY(-8px);
+      border-color: #ff4d4f;
+    }
+
+    .hero-info h3 {
+      margin-bottom: 10px;
+    }
+
+    .hero-info p {
+      color: #999;
+    }
+
+    /* ================= CATEGORY BANNER ================= */
+
+    .category-banner {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      height: 320px;
+
+      margin: 40px auto;
+
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #2a2a2a;
+    }
+
+    .category-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5);
+      transition: 0.4s;
+    }
+
+    .category-banner:hover img {
+      transform: scale(1.05);
+    }
+
+    .category-banner .text {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .category-banner h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .category-banner p {
+      color: #ddd;
+    }
+
+    /* ================= SECTION ================= */
+
+    .container {
+      padding: 50px;
+    }
+
+    .title {
+      font-size: 32px;
+      color: white;
+      margin-bottom: 30px;
+
+      border-left: 5px solid #ff4d4f;
+      padding-left: 15px;
+    }
+
+    /* ================= PRODUCTS ================= */
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    /* ================= CARD ================= */
+
+    .card {
+      position: relative;
+
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ff4d4f;
+    }
+
+    .card::before {
+      content: "HOT";
+      position: absolute;
+      top: 15px;
+      left: 15px;
+
+      background: #ff4d4f;
+      color: white;
+
+      font-size: 11px;
+      font-weight: bold;
+
+      padding: 5px 10px;
+      border-radius: 20px;
+
+      z-index: 2;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .price {
+      color: greenyellow;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .detail {
+      flex: 1;
+      text-align: center;
+
+      padding: 10px;
+
+      background: #2d2d2d;
+      color: white;
+
+      text-decoration: none;
+      border-radius: 8px;
+
+      transition: 0.3s;
+    }
+
+    .detail:hover {
+      background: #3d3d3d;
+    }
+
+    .cart {
+      flex: 1;
+      text-align: center;
+
+      padding: 10px;
+
+      background: #ff4d4f;
+      color: white;
+
+      text-decoration: none;
+      border-radius: 8px;
+
+      transition: 0.3s;
+    }
+
+    .cart:hover {
+      background: #e63946;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      margin-top: 60px;
+
+      text-align: center;
+
+      padding: 30px;
+
+      background: #0d0d0d;
+      border-top: 1px solid #222;
+
+      color: #888;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        text-align: center;
+      }
+
+      .banner h1 {
+        font-size: 36px;
+      }
+
+      .container {
+        padding: 25px;
+      }
+
+      .category-banner h2 {
+        font-size: 28px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+  <body>
+    <header>
+      <div class="logo">🏍 MotoKing</div>
+
+      <nav>
+        <a href="/">Trang chủ</a>
+        <a href="#moto">Xe Moto</a>
+        <a href="#helmet">Mũ bảo hiểm</a>
+        <a href="#jacket">Áo giáp</a>
+        <a href="/cart">🛒</a>
+        <a href="/admin/products">⚙️ Admin</a>
+      </nav>
+    </header>
+
+    <section class="banner">
+      <h1>SHOWROOM XE MOTO CAO CẤP</h1>
+      <p>Honda - Yamaha - Kawasaki - Ducati</p>
+
+      <form action="/search" method="GET">
+        <input type="text" name="keyword" placeholder="Tìm kiếm sản phẩm..." />
+        <button type="submit">Tìm kiếm</button>
+      </form>
+    </section>
+
+    <section class="hero-info">
+      <div class="box">
+        <h3>🏍 1000+ Xe Chính Hãng</h3>
+        <p>Honda, Yamaha, Ducati, Kawasaki</p>
+      </div>
+
+      <div class="box">
+        <h3>⚡ Giá Tốt Nhất Thị Trường</h3>
+        <p>Giảm giá mỗi ngày cho khách mới</p>
+      </div>
+
+      <div class="box">
+        <h3>🚚 Giao Xe Toàn Quốc</h3>
+        <p>Ship nhanh 24-48h</p>
+      </div>
+    </section>
+
+    <div class="category-banner">
+      <img src="images/slide1.jpg" />
+      <div class="text">
+        <h2>XE MOTO CAO CẤP</h2>
+        <p>Honda • Yamaha • Kawasaki • Ducati</p>
+      </div>
+    </div>
+
+    <!-- ================= MOTO ================= -->
+    <section class="container" id="moto">
+      <h2 class="title">Xe Moto Nổi Bật</h2>
+
+      <div class="products">
+        <% (products || []).forEach(product => { %>
+
+        <div class="card">
+          <img src="<%= product.image %>" alt="" />
+
+          <div class="card-body">
+            <h3><%= product.name %></h3>
+            <p class="brand"><%= product.brand %></p>
+            <p class="price"><%= product.price.toLocaleString() %> VNĐ</p>
+
+            <div class="buttons">
+              <a href="/products/<%= product._id %>" class="detail">Chi tiết</a>
+              <a href="/cart/add/<%= product._id %>" class="cart">Mua ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <% }) %>
+      </div>
+    </section>
+
+    <div class="category-banner">
+      <img src="images/slidemu3.jpg" />
+      <div class="text">
+        <h2>MŨ BẢO HIỂM CHÍNH HÃNG</h2>
+        <p>An toàn – thời trang – chất lượng</p>
+      </div>
+    </div>
+
+    <!-- ================= HELMET ================= -->
+    <section class="container" id="helmet">
+      <h2 class="title">Mũ Bảo Hiểm</h2>
+
+      <div class="products">
+        <% ((typeof helmets !== 'undefined' ? helmets : [])).forEach(product =>
+        { %>
+
+        <div class="card">
+          <img src="<%= product.image %>" alt="" />
+
+          <div class="card-body">
+            <h3><%= product.name %></h3>
+            <p class="brand"><%= product.brand %></p>
+            <p class="price"><%= product.price.toLocaleString() %> VNĐ</p>
+
+            <div class="buttons">
+              <a href="/products/<%= product._id %>" class="detail">Chi tiết</a>
+              <a href="/cart/add/<%= product._id %>" class="cart">Mua ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <% }) %>
+      </div>
+    </section>
+
+    <div class="category-banner">
+      <img src="/images/slidegiap2.jpg" />
+      <div class="text">
+        <h2>ÁO GIÁP BẢO HỘ</h2>
+        <p>Chống va đập – an toàn tuyệt đối</p>
+      </div>
+    </div>
+
+    <!-- ================= JACKET ================= -->
+    <section class="container" id="jacket">
+      <h2 class="title">Áo Giáp Moto</h2>
+
+      <div class="products">
+        <% ((typeof jackets !== 'undefined' ? jackets : [])).forEach(product =>
+        { %>
+
+        <div class="card">
+          <img src="<%= product.image %>" alt="" />
+
+          <div class="card-body">
+            <h3><%= product.name %></h3>
+            <p class="brand"><%= product.brand %></p>
+            <p class="price"><%= product.price.toLocaleString() %> VNĐ</p>
+
+            <div class="buttons">
+              <a href="/products/<%= product._id %>" class="detail">Chi tiết</a>
+              <a href="/cart/add/<%= product._id %>" class="cart">Mua ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <% }) %>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 MotoKing - Website bán xe moto</p>
+    </footer>
+  </body>
+</html>

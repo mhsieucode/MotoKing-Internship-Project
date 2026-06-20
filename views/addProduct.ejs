@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm xe mới</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75));
+        background: #0f1115;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .box {
+        width: 100%;
+        max-width: 600px;
+        background: #161a20;
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid #2a2f38;
+        box-shadow: 0 0 25px rgba(255, 87, 34, 0.15),
+          0 10px 30px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+      }
+
+      h2 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 25px;
+        font-size: 32px;
+        letter-spacing: 1px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #aaa;
+        margin-bottom: 30px;
+      }
+
+      .input-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        color: #ddd;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 14px;
+        background: #222831;
+        border: 1px solid #343b45;
+        color: white;
+        border-radius: 10px;
+        transition: 0.3s;
+        font-size: 15px;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #ff5722;
+        box-shadow: 0 0 10px rgba(255, 87, 34, 0.4);
+        outline: none;
+      }
+
+      textarea {
+        resize: none;
+        min-height: 120px;
+      }
+
+      .file {
+        background: #222831;
+        border: 1px dashed #444;
+        padding: 15px;
+        border-radius: 10px;
+        color: #ccc;
+      }
+
+      .file input {
+        border: none;
+        padding: 10px 0 0;
+        background: none;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: greenyellow;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 87, 34, 0.35);
+      }
+
+      .car-icon {
+        text-align: center;
+        font-size: 55px;
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 600px) {
+        .box {
+          margin: 20px;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <div class="car-icon">🏎️</div>
+
+      <h2>THÊM XE MỚI</h2>
+
+      <form action="/admin/add" method="POST" enctype="multipart/form-data">
+        <div class="input-group">
+          <label>Tên xe</label>
+          <input type="text" name="name" placeholder="" required />
+        </div>
+
+        <div class="input-group">
+          <label>Hãng xe</label>
+          <input type="text" name="brand" placeholder="" required />
+        </div>
+
+        <div class="input-group">
+          <label>Giá bán</label>
+          <input type="text" name="price" placeholder="" required />
+        </div>
+
+        <div class="input-group">
+          <label>Hình ảnh xe</label>
+
+          <div class="file">
+            📸 Chọn ảnh từ máy tính
+            <input type="file" name="image" accept="image/*" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Mô tả chi tiết</label>
+          <textarea
+            name="description"
+            placeholder="Mô tả xe, động cơ, nội thất, tiện nghi..."
+          ></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>Danh mục</label>
+
+          <select
+            name="category"
+            style="
+              width: 100%;
+              padding: 14px;
+              background: #222831;
+              color: white;
+              border: 1px solid #343b45;
+              border-radius: 10px;
+              font-size: 15px;
+            "
+            required
+          >
+            <option value="">-- Chọn danh mục --</option>
+            <option value="moto">Xe Moto</option>
+            <option value="helmet">Mũ bảo hiểm</option>
+            <option value="jacket">Áo giáp</option>
+          </select>
+        </div>
+
+        <button type="submit">➕ THÊM XE</button>
+      </form>
+    </div>
+  </body>
+</html>

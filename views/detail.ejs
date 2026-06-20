@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title><%= product.name %> | 🛞 MotoKing</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: #121212;
+        color: #fff;
+      }
+
+      /* Header */
+      header {
+        background: #0d0d0d;
+        border-bottom: 1px solid #222;
+        padding: 20px 50px;
+      }
+
+      .logo {
+        font-size: 30px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 1px;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1400px;
+        margin: 50px auto;
+        padding: 30px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+
+        background: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        border-radius: 20px;
+      }
+
+      /* Image */
+      .product-image {
+        background: #111;
+        border-radius: 15px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .product-image img {
+        width: 100%;
+        max-height: 550px;
+        object-fit: contain;
+      }
+
+      /* Info */
+      .product-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status {
+        width: fit-content;
+        background: #1e7e34;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 30px;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .product-info h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .brand {
+        color: #999;
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .price {
+        font-size: 38px;
+        font-weight: bold;
+        color: greenyellow;
+        margin-bottom: 25px;
+      }
+
+      .description {
+        color: #bdbdbd;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      /* Specs */
+      .specs {
+        background: #222;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 30px;
+      }
+
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 20px;
+        border-bottom: 1px solid #333;
+      }
+
+      .spec-row:last-child {
+        border-bottom: none;
+      }
+
+      .spec-title {
+        color: #999;
+      }
+
+      .spec-value {
+        font-weight: 600;
+      }
+
+      /* Buttons */
+      .buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        text-decoration: none;
+        padding: 15px 30px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .buy {
+        background: #ff4d4f;
+        color: white;
+      }
+
+      .buy:hover {
+        background: #e63946;
+      }
+
+      .cart {
+        background: #2d2d2d;
+        color: white;
+      }
+
+      .cart:hover {
+        background: #3d3d3d;
+      }
+
+      .back {
+        margin-top: 25px;
+        color: #999;
+        text-decoration: none;
+      }
+
+      .back:hover {
+        color: #fff;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 50px;
+        background: #0d0d0d;
+        border-top: 1px solid #222;
+        text-align: center;
+        padding: 25px;
+        color: #777;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        .product-info h1 {
+          font-size: 32px;
+        }
+
+        .price {
+          font-size: 30px;
+        }
+
+        .buttons {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">🏍 MotoKing</div>
+    </header>
+
+    <div class="container">
+      <div class="product-image">
+        <img src="<%= product.image %>" alt="<%= product.name %>" />
+      </div>
+
+      <div class="product-info">
+        <span class="status">✔ Còn hàng</span>
+
+        <h1><%= product.name %></h1>
+
+        <p class="brand">
+          Thương hiệu:
+          <strong><%= product.brand %></strong>
+        </p>
+
+        <div class="price">
+          <%= product.price.toLocaleString('vi-VN') %> VNĐ
+        </div>
+
+        <div class="description"><%= product.description %></div>
+
+        <!-- Thông số kỹ thuật -->
+        <div class="specs">
+          <div class="spec-row">
+            <span class="spec-title">Hãng</span>
+            <span class="spec-value"
+              ><%= product.brand || 'Đang cập nhật' %></span
+            >
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-title">Động cơ</span>
+            <span class="spec-value"
+              ><%= product.engine || 'Đang cập nhật' %></span
+            >
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-title">Công suất</span>
+            <span class="spec-value"
+              ><%= product.power || 'Đang cập nhật' %></span
+            >
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-title">Dung tích bình xăng</span>
+            <span class="spec-value"
+              ><%= product.fuelTank || 'Đang cập nhật' %></span
+            >
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-title">Màu sắc</span>
+            <span class="spec-value"
+              ><%= product.color || 'Đang cập nhật' %></span
+            >
+          </div>
+        </div>
+
+        <div class="buttons">
+          <a href="/cart/add/<%= product._id %>" class="btn buy">
+            🛒 Mua ngay
+          </a>
+
+          <a href="/cart/add/<%= product._id %>" class="btn cart">
+            ➕ Thêm vào giỏ hàng
+          </a>
+        </div>
+
+        <a href="/" class="back"> ← Quay lại trang chủ </a>
+      </div>
+    </div>
+
+    <footer>© 2026 MotoKing - Premium Motorcycle Store</footer>
+  </body>
+</html>

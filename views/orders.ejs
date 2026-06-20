@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đơn hàng</title>
+
+    <style>
+      body {
+        background: #111418;
+        color: white;
+        font-family: Segoe UI;
+        padding: 20px;
+      }
+
+      h1 {
+        color: greenyellow;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #333;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background: #1a1f26;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📦 Danh sách đơn hàng</h1>
+
+    <table>
+      <tr>
+        <th>Khách hàng</th>
+        <th>SĐT</th>
+        <th>Địa chỉ</th>
+        <th>Tổng tiền</th>
+        <th>Ngày đặt</th>
+      </tr>
+
+      <% orders.forEach(order => { %>
+      <tr>
+        <td><%= order.customerName %></td>
+        <td><%= order.phone %></td>
+        <td><%= order.address %></td>
+        <td>
+          <%= order.total ? order.total.toLocaleString("vi-VN") : "0" %> VNĐ
+        </td>
+        <td><%= new Date(order.createdAt).toLocaleString() %></td>
+      </tr>
+      <% }) %>
+    </table>
+  </body>
+</html>

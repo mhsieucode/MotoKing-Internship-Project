@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Giỏ hàng</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Segoe UI, sans-serif;
+      }
+
+      body {
+        background: #111418;
+        color: #fff;
+        padding: 30px 15px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: greenyellow;
+      }
+
+      .cart-item {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .cart-item img {
+        width: 120px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .cart-content {
+        flex: 1;
+      }
+
+      .name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .info {
+        color: #b8b8b8;
+        font-size: 14px;
+        margin: 3px 0;
+      }
+
+      .subtotal {
+        color: greenyellow;
+        font-weight: bold;
+        margin-top: 8px;
+      }
+
+      .total {
+        text-align: right;
+        font-size: 22px;
+        font-weight: bold;
+        color: greenyellow;
+        margin: 20px 0;
+      }
+
+      form {
+        background: #1a1f26;
+        border: 1px solid #2d333b;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #242a33;
+        border: 1px solid #333;
+        border-radius: 6px;
+        color: white;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background: greenyellow;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: green;
+      }
+
+      .empty {
+        text-align: center;
+        color: #999;
+        padding: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🛒 Giỏ hàng</h1>
+
+      <% let total = 0; %> <% if (!products || products.length === 0) { %>
+
+      <div class="empty">Giỏ hàng đang trống</div>
+
+      <% } else { %> <% products.forEach(product => { %>
+
+      <div class="cart-item">
+        <img src="<%= product.image %>" />
+
+        <div class="cart-content">
+          <div class="name"><%= product.name %></div>
+
+          <div class="info">Giá: <%= product.price.toLocaleString() %> VNĐ</div>
+
+          <div class="info">SL: <%= product.qty %></div>
+
+          <div class="subtotal">
+            <%= (product.price * product.qty).toLocaleString() %> VNĐ
+          </div>
+        </div>
+      </div>
+
+      <% total += product.price * product.qty; %> <% }) %>
+
+      <div class="total">Tổng: <%= total.toLocaleString() %> VNĐ</div>
+
+      <form action="/checkout" method="POST">
+        <input name="customerName" placeholder="Họ và tên" required />
+        <input name="phone" placeholder="Số điện thoại" required />
+        <input name="address" placeholder="Địa chỉ" required />
+
+        <input type="hidden" name="total" value="<%= total %>" />
+
+        <button type="submit">Đặt hàng</button>
+      </form>
+
+      <% } %>
+    </div>
+  </body>
+</html>
